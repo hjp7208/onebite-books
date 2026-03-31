@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Noto_Sans_KR } from "next/font/google";
 import "./globals.css";
 import ThemeProvider from "@/components/theme-provider";
+import { Suspense } from "react";
+import UserGreeting from "@/components/user-greeting";
 
 // 폰트 최적화 
 // next/font/google: 빌드 타임에 폰트 파일을 가져와 /public 저장
@@ -37,14 +39,28 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="kr" className={notoSansKr.variable} >
-      <body
-        className={`${notoSansKr.variable} antialiased`}
-      >
-        {/* ThemeProvider가 children을 감싸면, children으로 전달된 페이지들은 Server Conponent로 유지됨 */}
-        <ThemeProvider>
-          {children}
-        </ThemeProvider>
-      </body>
+        <body
+            className={`${notoSansKr.variable} antialiased`}
+        >
+            {/* ThemeProvider가 children을 감싸면, children으로 전달된
+            페이지들은 Server Component로 유지됨.*/}
+            <ThemeProvider>
+                <nav className='border-b px-6 py-3 flex items-center justify-between'>
+                    <span className='font-bold text-lg'>한입 북스</span>
+                    {/*
+                    * ★ 핵심 패턴:
+                    * Suspense 경계 = layout.tsx의 동적 구멍
+                    * fallback: 쿠키 로드 전 표시될 정적 텍스트
+                    * UserGreeting: 쿠키를 읽는 동적 컴포넌트 (별도 파일)
+                    * layout.tsx 자체는 정적으로 유지됨
+                    */}
+                    <Suspense fallback={<span className='text-sm text-gray-400'>환영합니다!</span>}>
+                        <UserGreeting />
+                    </Suspense>
+                </nav>
+                {children}
+            </ThemeProvider>
+        </body>
     </html>
   );
 }

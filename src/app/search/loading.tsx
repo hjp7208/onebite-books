@@ -1,4 +1,4 @@
-// /search 검색 페이지 전용 로딩 아이콘 표시
+// "/search" 검색 페이지 전용 로딩 중 표시
 
 import { SearchSkeleton } from "@/components/skeleton/search-skeleton";
 

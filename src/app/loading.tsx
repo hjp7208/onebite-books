@@ -1,9 +1,11 @@
-// 전역 loading.tsx
-// 전체 웹에서 로딩이 걸리는 경우에 기본적으로 사용
-// [loading.tsx]의 트리거 시점
-// 1. 페이지 이동시: 트리거 됨
-// 2. 같은 페이지 내에서 상태 변화 시에는 트리거되지 않음. (loading 동작 x)
-// 3. API 요청 시에도 트리거 일어나지 않음
+// 글로벌 : 모든 페이지 이동 시 풀백(최상위)
+// 페이지 로딩의 우선 순위는 가장 가까운 loading.tsx가 우선적으로 보여짐
+// 예시: book/[id] 페이지 이동 시, book/[id]/loading.tsx → search/loading.tsx → app/loading.tsx 순으로 보여짐
+
+// loading.tsx가 트리거 되는 시점과 안되는 시점
+// 1. 페이지 이동 시: 트리거 됨
+// 2. 같은 페이지 내에서 상태 변화 시: 트리거 되지 않음 (예: 검색어 입력 → 검색 결과 업데이트)
+// 3. API 요청 시: 트리거 되지 않음 (예: 도서 상세 정보 요청 → 상세 정보 업데이트)
 
 // 글로벌 loading
 export default function GlobalLoading() {

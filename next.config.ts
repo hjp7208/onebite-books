@@ -31,11 +31,17 @@ const nextConfig: NextConfig = {
     },
 
     // PPR 활성화 추가
+    // experimental: {
+    //     // incremental: 전체 앱이 아닌 특정 라우트에서만 선택적으로 사용
+    //     // 각 page.tsx에서 export const experimental_ppr = true로 개별 활성화
+    //     // true로 설정하면, PPR 적용. 모든 Suspense는 동적 구멍처리
+    //     // ppr: 'incremental',
+        
+    // }
+    cacheComponents: true,
     experimental: {
-        // incremental: 전체 앱이 아닌 특정 라우트에서만 선택적으로 사용
-        // 각 page.tsx에서 export const experimental_ppr = true로 개별 활성화
-        // true로 설정하면, PPR 적용. 모든 Suspense는 동적 구멍처리
-        ppr: 'incremental',
+        // taintObjectReference, taintUniqueValue 사용에 필요
+        taint: true
     }
     
 };

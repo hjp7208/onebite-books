@@ -1,4 +1,4 @@
-import SerachResults from "@/components/search-result";
+import SearchResults from "@/components/search-results";
 import { SearchSkeleton } from "@/components/skeleton/search-skeleton";
 import { Metadata } from "next";
 // import Link from "next/link";
@@ -22,10 +22,10 @@ import { Suspense } from "react";
 //     // !q 의미는? q가 존재하면-> false, q가 없으면 -> true
 //     if (!q) return MOCK_ALL_BOOKS;
 //     // q가 있는 경우에는 q로 필터링 결과 반환
-//     const lower = q.toLowerCase();
+//     const lower = q.toLocaleLowerCase();
 //     return MOCK_ALL_BOOKS.filter(
-//         (b) => b.title.toLowerCase().includes(lower) ||
-//             b.author.toLowerCase().includes(lower)
+//         (b) => b.title.toLocaleLowerCase().includes(lower) ||
+//             b.author.toLocaleLowerCase().includes(lower),
 //     );
 // }
 
@@ -54,10 +54,10 @@ export default async function SearchPage({searchParams}:Props) {
         <div className="max-w-3xl mx-auto p-8">
             {/* 검색 헤더 */}
             <div className="mb-8">
-                {/* <h1 className="text-2xl font-bold">
-                    {q ? `'${q}' 검색 결과(${books.length}건)` : '전체 도서 목록'}
+                <h1 className="text-2xl font-bold">
+                    {q ? `"${q}" 검색 결과` : '전체 도서 목록'}
                 </h1>
-                {q && (
+                {/* {q && (
                     <Link href='/search'
                         className="text-sm text-blue-500 hover:underline mt-1 block">
                         ← 전체 목록 보기
@@ -65,13 +65,13 @@ export default async function SearchPage({searchParams}:Props) {
                 )} */}
 
                 {/* 
-                    Suspence 이용해서 SearchResults 적용!!!
-                    key={q}: q가 바뀔 때 마다 Suspense 리마운트
-                    fallback(스켈레톤)이 다시 표시되지 않음
-                    key가 있으면 React가 기존 트리를 버리고 새로 렌더링함.
+                    Suspense을 이용해서 SearchResults 적용!!!
+                    key={q} : q가 바뀔 때마다 Suspense가 재마운트 됩니다. 
+                    fallback(스켈레톤)이 다시 표시되지 않아요. 
+                    key가 있으면 React가 기존 트리를 버리고 새로 랜더링합니다. 
                 */}
                 <Suspense key={q} fallback={<SearchSkeleton />}>
-                    <SerachResults q={q} />
+                    <SearchResults q={q} />
                 </Suspense>
             </div>
         </div>

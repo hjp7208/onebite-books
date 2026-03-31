@@ -63,6 +63,35 @@ async function getAllBooks() {
   return MOCK_BOOKS;
 }
 
+// ── 실제 API 연동 시 스트리밍 확장 패턴 ─────────────────
+
+// 지금 실습 상황에서는 Mock 데이터를 사용하기 때문에 스트리밍 방식을 
+// 구현하는 것은 확인할 방법이 없어요. 때문에 다음과 같이 API를 사용하는
+// 경우에는 아래의 내용을 고려해서 작업하면 됩니다. 
+// export default async function HomePage() {
+//   const books = await getAllBooks();  // 느리면 전체 페이지가 기다림
+//   return <BookList books={books} />;
+// }
+
+// 확장 후 (API 연동 시): Suspense로 부분 스트리밍
+// import { Suspense } from 'react';
+// export default async function HomePage() {
+//   // 출력부분!!!
+//   return (
+//     <main>
+//       <SearchBar />
+//       {/* 히어로: 빠른 데이터 → 즉시 표시 */}
+//       <HeroSection />
+//       {/* 도서 목록: 느린 API → 스켈레톤으로 대체 */}
+//       <Suspense fallback={<BookListSkeleton />}>
+//         <BookList />   {/* async 서버 컴포넌트 */}
+//       </Suspense>
+//     </main>
+//   );
+// }
+
+
+
 export default async function Home() {
 	// 위에 생성한 비동기 함수를 이용한 도서정보 읽어오기
 	const books =  await getAllBooks();
@@ -85,6 +114,7 @@ export default async function Home() {
 				<ThemeToggleButton />
 			</div>
 		</div>
+		
 
 		{/* 히어로 섹션 */}
 		{heroBook && (
