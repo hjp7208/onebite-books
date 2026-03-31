@@ -59,7 +59,7 @@ export async function getSafeUserProfile(id: string) {
         id: user.id,
         name: user.name,
         email: user.email,
-        // passwordHash: user.passwordHash,     절대 포함 x
+        // passwordHash: user.passwordHash,     // 절대 포함 x
         // apiToken: user.apiToken              절대 포함 x
     }
 };
